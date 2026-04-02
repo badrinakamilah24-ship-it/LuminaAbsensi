@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "profiles": {
+      "title": "User Profiles",
+      "description": "Stores user roles and basic info",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "References auth.users" },
+        "email": { "type": "string" },
+        "full_name": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "guru"] }
+      },
+      "required": ["id", "email", "role"]
+    },
+    "students": {
+      "title": "Students",
+      "description": "Student master data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nisn": { "type": "string" },
+        "name": { "type": "string" },
+        "class": { "type": "string" }
+      },
+      "required": ["nisn", "name", "class"]
+    },
+    "teacher_attendance": {
+      "title": "Teacher Attendance",
+      "description": "Daily self-attendance for teachers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teacher_id": { "type": "string", "$ref": "profiles" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["hadir", "izin", "sakit"] },
+        "time": { "type": "string", "format": "time" }
+      }
+    },
+    "student_attendance": {
+      "title": "Student Attendance",
+      "description": "Attendance records for students marked by teachers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "student_id": { "type": "string", "$ref": "students" },
+        "teacher_id": { "type": "string", "$ref": "profiles" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["hadir", "izin", "sakit", "alpa"] }
+      }
+    }
+  }
+}
